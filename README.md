@@ -18,6 +18,17 @@ Then open `http://localhost:8080`. A local server is recommended for the service
 
 ## What's included
 
+### Event Mode
+- Save named event profiles with date, venue, default design, print message, and digital copy.
+- Profiles are stored locally in this browser; the profile data and guest photos are not uploaded.
+- Apply a profile's defaults to the currently loaded photo batch, or use them as defaults for new imports.
+
+### Batch Studio
+- Review imported photos in a visual grid and select only the photos you want to export.
+- Bulk-apply a print or digital design and a shared note to the selected photos.
+- Export selected images together as one ZIP, with original filenames, a folder named for the event, and a small event-info text file.
+- ZIP creation runs in the browser; no server or external archive library is required.
+
 ### Shared photo workspace
 - Multi-photo import and a filmstrip for switching between photos.
 - Per-photo crop and positioning state per design.
@@ -53,6 +64,7 @@ Then open `http://localhost:8080`. A local server is recommended for the service
 ├── src/
 │   ├── app.js                 # application state and UI orchestration
 │   ├── styles.css             # responsive studio design system
+│   ├── event-mode.css         # event profiles and batch workspace
 │   ├── core/
 │   │   ├── photo.js           # decode, crop state, transform and disposal
 │   │   ├── canvas.js          # shared canvas composition and renderers
@@ -72,6 +84,10 @@ Then open `http://localhost:8080`. A local server is recommended for the service
 ## Add another design
 
 Add its artwork under `assets/frames/`, then register its geometry and metadata in `src/designs/catalog.js`. Keep rendering rules in `src/core/canvas.js`; keep UI-specific state and interactions in `src/app.js`. A design should describe its photo window and any message area rather than implement its own editor.
+
+## Event profiles and batch exports
+
+Event profiles are saved in the browser's localStorage on the current device. They contain only event metadata and defaults, not guest photos. The batch exporter creates an uncompressed ZIP locally in memory. This avoids a remote upload but means unusually large batches require enough free device memory.
 
 ## Privacy
 

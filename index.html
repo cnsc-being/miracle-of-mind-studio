@@ -12,13 +12,35 @@
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="src/styles.css">
 <link rel="stylesheet" href="src/orientation.css">
+<link rel="stylesheet" href="src/event-mode.css">
+<link rel="stylesheet" href="src/event-mode.css">
 <title>Miracle of Mind Studio</title>
 </head>
 <body>
 <header class="topbar"><a class="brand" href="./" aria-label="Miracle of Mind Studio"><img src="assets/brand/icon-192.png" alt="" width="40" height="40"><span><strong>Miracle of Mind</strong><small>CREATIVE STUDIO</small></span></a><div class="privacy"><span class="privacy-dot"></span>Your photos stay on this device</div></header>
 <main class="shell">
 <section class="intro"><div class="eyebrow">A MOMENT WORTH KEEPING</div><h1>Make it a <em>keepsake.</em></h1><p>Choose a photo, make it yours, and create a little reminder of your Miracle of Mind experience.</p><div class="format-switch" role="tablist" aria-label="Output format"><button class="format-tab active" id="tab-polaroid" role="tab" aria-selected="true" data-format="polaroid"><span class="tab-icon">▣</span><span><b>Photo prints</b><small>Frames &amp; Polaroids</small></span></button><button class="format-tab" id="tab-keepsake" role="tab" aria-selected="false" data-format="keepsake"><span class="tab-icon">✦</span><span><b>Digital keepsakes</b><small>Portrait &amp; landscape</small></span></button></div></section>
-<section class="workspace" aria-label="Photo editor">
+<section class="event-card" id="eventCard">
+ <div class="event-card-head"><div><div class="eyebrow">REUSABLE EVENT SETUP</div><h2>Event profile</h2><p>Keep each event’s defaults ready for the next photo session.</p></div><details class="event-details" id="eventDetails"><summary>Configure profile</summary>
+  <div class="event-profile-content">
+   <div class="event-profile-toolbar"><label class="event-field"><span>Saved profiles</span><select id="eventProfileSelect"><option value="">New / unsaved profile</option></select></label><div class="event-profile-buttons"><button type="button" id="eventNewButton" class="quiet-button">New</button><button type="button" id="eventSaveButton" class="quiet-button save">Save profile</button></div></div>
+   <div class="event-fields">
+    <label class="event-field"><span>Event name</span><input id="eventName" maxlength="70" value="New event" placeholder="e.g. World Meditation Day"></label>
+    <label class="event-field"><span>Date</span><input id="eventDate" type="date"></label>
+    <label class="event-field wide"><span>Venue</span><input id="eventVenue" maxlength="100" placeholder="Venue or location"></label>
+    <label class="event-field"><span>Default design</span><select id="eventDesign">
+      <option value="classic">Print · Classic</option><option value="monkey-mind">Print · Monkey Mind</option><option value="booom-buddy">Print · BoooM Buddy</option><option value="booom-buddy-2">Print · Buddy Message</option><option value="booom-buddies">Print · BoooM Buddies</option><option value="booom-buddy-3">Print · Buddy Wave</option><option value="booom-buddies-2">Print · Buddies Wave</option><option value="rameshwaram-1">Print · Cafe Classic</option><option value="rameshwaram-2">Print · Cafe Minimal</option><option value="rameshwaram-3">Print · Cafe Moment</option><option value="digital-portrait">Digital · Photo Story</option><option value="digital-landscape">Digital · Wide Moment</option>
+    </select></label>
+    <label class="event-field"><span>Default print note</span><input id="eventMessage" maxlength="60" placeholder="Optional handwritten note"></label>
+    <label class="event-field"><span>Digital headline</span><input id="eventHeadline" maxlength="70" value="I tried Miracle of Mind!"></label>
+    <label class="event-field"><span>Digital subline</span><input id="eventSubline" maxlength="80" value="A little moment of stillness"></label>
+   </div>
+   <div class="event-profile-footer"><span id="eventStatus">Unsaved profile · stored only on this device</span><button type="button" id="eventApplyButton" class="quiet-button apply">Apply to loaded photos</button></div>
+  </div>
+ </details></div>
+</section>
+<div class="mode-switch" role="tablist" aria-label="Workspace mode"><button type="button" id="singleModeButton" class="active" role="tab" aria-selected="true">Single editor</button><button type="button" id="batchModeButton" role="tab" aria-selected="false" aria-selected="false">Batch Studio <span>NEW</span></button></div>
+<section class="workspace" id="singleWorkspace" aria-label="Photo editor">
 <div class="preview-column"><div class="preview-head"><span>LIVE PREVIEW</span><span class="preview-size" id="previewSize">4 × 6 in · 1200 × 1800 px</span></div><div class="preview-stage" id="previewStage"><canvas id="preview" width="1200" height="1800" aria-label="Photo preview. Drag to position; pinch or scroll to zoom."></canvas><button class="empty-prompt" id="chooseFirst" type="button"><span class="plus">＋</span><b>Choose your photo</b><small>Tap to upload or take a picture</small></button></div><div class="gesture-hint" id="gestureHint">Drag to move · Pinch or scroll to zoom · Double-tap to reset</div><div class="photo-strip" id="photoStrip" hidden></div></div>
 <aside class="editor-panel">
 <div class="step"><span>01</span><div><h2>Add your photos</h2><p>Choose one or more photos. They never leave your device.</p></div></div><input id="photoInput" type="file" accept="image/*,.heic,.heif" multiple hidden><button class="upload-button" id="uploadButton" type="button"><span>＋</span>Choose photos</button>
@@ -28,6 +50,18 @@
 <div class="field keepsake-fields" id="keepsakeFields" hidden><label for="headlineInput">Headline</label><input id="headlineInput" maxlength="70" value="I tried Miracle of Mind!"><label for="sublineInput">Date or occasion</label><input id="sublineInput" maxlength="80" value="A little moment of stillness"><div class="orientation-switch" aria-label="Orientation"><button id="portraitButton" class="selected" type="button">▯ Portrait</button><button id="landscapeButton" type="button">▭ Landscape</button></div></div>
 <div class="section-divider"></div><div class="step"><span>04</span><div><h2>Save your keepsake</h2><p>Print, download, or share your creation.</p></div></div><div class="export-actions"><button class="primary-action" id="downloadButton" type="button" disabled>↓ <span id="downloadLabel">Download image</span></button><button class="secondary-action" id="shareButton" type="button" disabled>↗ Share</button><button class="secondary-action" id="printButton" type="button" disabled>▤ Print 4 × 6</button><button class="secondary-action" id="downloadAllButton" type="button" hidden>↓ Save all photos</button></div><p class="export-note" id="exportNote">Print-ready 4 × 6 inch output · 300 DPI · no upload</p>
 </aside></section>
+<section class="batch-panel" id="batchPanel" hidden>
+ <div class="batch-heading"><div><div class="eyebrow">EVENT WORKFLOW</div><h2>Batch Studio</h2><p>Apply a design to a selection and export the whole set together.</p></div><button id="batchAddPhotosButton" type="button" class="quiet-button">＋ Add photos</button></div>
+ <div class="batch-toolbar">
+  <label class="select-all"><input id="batchSelectAll" type="checkbox"><span>Select all</span></label>
+  <span id="batchSelectedCount" class="batch-count">0 of 0 selected</span>
+  <label class="batch-bulk-field"><span>Design for selection</span><select id="batchDesignSelect"></select></label>
+  <label class="batch-bulk-field"><span>Print note (blank clears)</span><input id="batchMessage" maxlength="60" placeholder="Optional shared message"></label>
+  <div class="batch-actions"><button type="button" id="batchApplyButton" class="quiet-button apply" disabled>Apply to selected</button><button type="button" id="batchExportButton" class="primary-action" disabled>↓ Export selected ZIP</button></div>
+ </div>
+ <div class="batch-grid" id="batchGrid"><div class="batch-empty"><b>Your event gallery is empty</b><span>Add photos to start creating keepsakes.</span></div></div>
+ <p class="batch-note">Exports are generated on this device. ZIP files contain the selected images in print-ready JPG or keepsake PNG format.</p>
+</section>
 <footer><span>Made to keep a moment close.</span><span>Miracle of Mind Studio</span></footer>
 </main><div id="toast" class="toast" role="status" aria-live="polite"></div><script type="module" src="src/app.js"></script>
 </body></html>

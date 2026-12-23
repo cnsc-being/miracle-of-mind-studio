@@ -5,12 +5,22 @@
 | App shell, format tabs, controls | `index.html` |
 | Responsive styling and design tokens | `src/styles.css` |
 | UI state, photo filmstrip, gestures, actions | `src/app.js` |
+| Event profiles and local defaults | `src/core/event-profiles.js` |
+| ZIP creation for selected photo batches | `src/core/zip.js` |
+| Event profile and Batch Studio layout | `src/event-mode.css` |
 | Image decode, HEIC fallback, crop and rotation | `src/core/photo.js` |
 | Frame loading, Polaroid and keepsake rendering | `src/core/canvas.js` |
 | Download, share, print and PNG DPI metadata | `src/core/export.js` |
 | Print and keepsake definitions | `src/designs/catalog.js` |
 | Offline support and app installability | `sw.js`, `manifest.webmanifest` |
 | Original frames, fonts and brand assets | `assets/` |
+
+## Event workflow
+
+- Event profiles store name, date, venue, preferred design, default print note, and digital headline/subline locally in the browser.
+- Profiles can be applied to the current loaded photo set or used as defaults for photos imported afterward.
+- Batch Studio supports selection, bulk design/message changes, individual edits, and ZIP download.
+- Each ZIP contains selected JPG/PNG exports under an event-named folder, plus an event-info.txt file.
 
 ## Output features
 
