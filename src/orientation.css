@@ -1,0 +1,2 @@
+/* Let the intrinsic canvas width and height control the aspect ratio. This allows portrait and landscape keepsakes to share one preview element. */
+#preview{aspect-ratio:auto;}

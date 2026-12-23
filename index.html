@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f4ef">
+<meta name="description" content="Create Miracle of Mind photo prints and digital keepsakes. Your photos stay on your device.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MoM Studio">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/brand/icon-192.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="src/styles.css">
+<link rel="stylesheet" href="src/orientation.css">
+<title>Miracle of Mind Studio</title>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./" aria-label="Miracle of Mind Studio"><img src="assets/brand/icon-192.png" alt="" width="40" height="40"><span><strong>Miracle of Mind</strong><small>CREATIVE STUDIO</small></span></a><div class="privacy"><span class="privacy-dot"></span>Your photos stay on this device</div></header>
+<main class="shell">
+<section class="intro"><div class="eyebrow">A MOMENT WORTH KEEPING</div><h1>Make it a <em>keepsake.</em></h1><p>Choose a photo, make it yours, and create a little reminder of your Miracle of Mind experience.</p><div class="format-switch" role="tablist" aria-label="Output format"><button class="format-tab active" id="tab-polaroid" role="tab" aria-selected="true" data-format="polaroid"><span class="tab-icon">▣</span><span><b>Photo prints</b><small>Frames &amp; Polaroids</small></span></button><button class="format-tab" id="tab-keepsake" role="tab" aria-selected="false" data-format="keepsake"><span class="tab-icon">✦</span><span><b>Digital keepsakes</b><small>Portrait &amp; landscape</small></span></button></div></section>
+<section class="workspace" aria-label="Photo editor">
+<div class="preview-column"><div class="preview-head"><span>LIVE PREVIEW</span><span class="preview-size" id="previewSize">4 × 6 in · 1200 × 1800 px</span></div><div class="preview-stage" id="previewStage"><canvas id="preview" width="1200" height="1800" aria-label="Photo preview. Drag to position; pinch or scroll to zoom."></canvas><button class="empty-prompt" id="chooseFirst" type="button"><span class="plus">＋</span><b>Choose your photo</b><small>Tap to upload or take a picture</small></button></div><div class="gesture-hint" id="gestureHint">Drag to move · Pinch or scroll to zoom · Double-tap to reset</div><div class="photo-strip" id="photoStrip" hidden></div></div>
+<aside class="editor-panel">
+<div class="step"><span>01</span><div><h2>Add your photos</h2><p>Choose one or more photos. They never leave your device.</p></div></div><input id="photoInput" type="file" accept="image/*,.heic,.heif" multiple hidden><button class="upload-button" id="uploadButton" type="button"><span>＋</span>Choose photos</button>
+<div class="section-divider"></div><div class="step"><span>02</span><div><h2>Choose a design</h2><p id="designHelper">Pick a frame for your photo.</p></div></div><div class="design-tabs" id="designTabs" role="tablist" aria-label="Design category"><button class="design-tab active" data-category="all" type="button">All</button><button class="design-tab" data-category="classic" type="button">Classic</button><button class="design-tab" data-category="buddy" type="button">BoooM Buddy</button><button class="design-tab" data-category="cafe" type="button">Cafe</button><button class="design-tab" data-category="keepsake" type="button">Keepsake</button></div><div class="design-grid" id="designGrid" aria-label="Available designs"></div>
+<div class="section-divider"></div><div class="step"><span>03</span><div><h2>Make it yours</h2><p>Adjust the photo and add a personal touch.</p></div></div><div class="photo-tools" id="photoTools"><button type="button" id="rotateButton" class="tool-button">↻ <span>Rotate</span></button><button type="button" id="resetButton" class="tool-button">⟲ <span>Reset</span></button><button type="button" id="removeButton" class="tool-button">× <span>Remove</span></button><button type="button" id="styleButton" class="tool-button">✎ <span>Handwriting</span></button></div>
+<div class="field" id="messageField"><label for="messageInput">Your message <span>OPTIONAL</span></label><input id="messageInput" maxlength="60" placeholder="A little note to remember…" autocomplete="off"><small id="messageHelp">Shown on designs with a message area.</small></div>
+<div class="field keepsake-fields" id="keepsakeFields" hidden><label for="headlineInput">Headline</label><input id="headlineInput" maxlength="70" value="I tried Miracle of Mind!"><label for="sublineInput">Date or occasion</label><input id="sublineInput" maxlength="80" value="A little moment of stillness"><div class="orientation-switch" aria-label="Orientation"><button id="portraitButton" class="selected" type="button">▯ Portrait</button><button id="landscapeButton" type="button">▭ Landscape</button></div></div>
+<div class="section-divider"></div><div class="step"><span>04</span><div><h2>Save your keepsake</h2><p>Print, download, or share your creation.</p></div></div><div class="export-actions"><button class="primary-action" id="downloadButton" type="button" disabled>↓ <span id="downloadLabel">Download image</span></button><button class="secondary-action" id="shareButton" type="button" disabled>↗ Share</button><button class="secondary-action" id="printButton" type="button" disabled>▤ Print 4 × 6</button><button class="secondary-action" id="downloadAllButton" type="button" hidden>↓ Save all photos</button></div><p class="export-note" id="exportNote">Print-ready 4 × 6 inch output · 300 DPI · no upload</p>
+</aside></section>
+<footer><span>Made to keep a moment close.</span><span>Miracle of Mind Studio</span></footer>
+</main><div id="toast" class="toast" role="status" aria-live="polite"></div><script type="module" src="src/app.js"></script>
+</body></html>

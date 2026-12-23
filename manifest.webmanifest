@@ -1,0 +1,4 @@
+{
+ "name":"Miracle of Mind Studio","short_name":"MoM Studio","description":"Create Miracle of Mind photo prints and digital keepsakes.","start_url":"./","scope":"./","display":"standalone","background_color":"#f8f4ef","theme_color":"#f8f4ef",
+ "icons":[{"src":"assets/brand/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"assets/brand/icon-512.png","sizes":"512x512","type":"image/png"}]
+}
