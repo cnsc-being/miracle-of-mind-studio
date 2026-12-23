@@ -1,6 +1,6 @@
 # Asset inventory
 
-Brand and PWA files in `assets/brand/` are sourced from the original Miracle of Mind editor in `cnsc-being/isha-ecity-offerings`: logo, QR, app icons and Apple touch icon.
+Brand and PWA files in `assets/brand/` are sourced from the original Miracle of Mind editor in `cnsc-being/isha-ecity-offerings`: the separate print logo, digital keepsake logo, QR, app icons and Apple touch icon.
 
 The original six handwriting font files are in `assets/fonts/`. Photo artwork is in `assets/frames/`:
 - Monkey Mind
